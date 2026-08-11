@@ -1,0 +1,6 @@
+Challenge: day13-k4-observability-v1 | Cohort: K4
+[200] req-7368a3f9 | monitoring | 7965.0ms
+[200] req-398f5e6a | monitoring | 13271.5ms
+[200] req-b15a9eba | monitoring | 13270.5ms
+[200] req-4ff60842 | monitoring | 13270.8ms
+[200] req-f0a33f79 | monitoring | 13271.6ms

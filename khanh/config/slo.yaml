@@ -1,0 +1,29 @@
+service: day13-observability-lab
+window: 28d
+slis:
+  # Baseline đo được p95 ~500ms và p50 ~150ms khi hệ thống khoẻ.
+  # Ngưỡng 2000ms lấy đúng theo latency_threshold_ms trong config/challenge.json:
+  # đây là mức Lab Coach định nghĩa là "chậm". Kịch bản rag_slow (+2.5s) đẩy p95
+  # lên ~2650ms nên vượt ngưỡng rõ ràng - dashboard và alert phải bắt được.
+  latency_p95_ms:
+    objective: 2000
+    target: 99.0
+    note: 99% số cửa sổ 5 phút trong 28 ngày phải có p95 <= 2000ms
+  # Fake LLM không tự lỗi, error chỉ đến từ tool_fail (vector store timeout),
+  # nên 2% đã là rất rộng - vượt mức này gần như chắc chắn là dependency hỏng.
+  error_rate_pct:
+    objective: 2
+    target: 99.0
+    note: request_failed / request_received tính trên cửa sổ 5 phút
+  # 2.5 USD/ngày ~ 1000 request ở mức cost trung bình ~0.0025 USD/request.
+  # Đủ cho nhịp lab và đủ chặt để cost_spike (output token x4) lộ ra trong ngày.
+  daily_cost_usd:
+    objective: 2.5
+    target: 100.0
+    note: tổng cost_usd của response_sent trong một ngày
+  # quality_score là proxy heuristic (có docs, độ dài, overlap từ khóa, trừ điểm khi
+  # bị redact). Baseline ~0.8-0.9 nên 0.75 chỉ kêu khi câu trả lời thực sự mất context.
+  quality_score_avg:
+    objective: 0.75
+    target: 95.0
+    note: trung bình quality_score của response_sent trong cửa sổ 30 phút
