@@ -1,19 +1,32 @@
 alerts:
-  - name: TODO_alert_1
-    severity: TODO
-    condition: TODO
+  # Ba alert bám đúng ba loại triệu chứng người dùng cảm nhận được, và cũng là ba
+  # kịch bản incident của lab (rag_slow, tool_fail, cost_spike).
+  - name: HighLatencyP95
+    severity: warning
+    condition: p95(response_sent.latency_ms) > 2000 for 5m
     type: symptom-based
-    owner: TODO
+    owner: role-dashboard-slo-alert
     runbook: docs/alerts.md#alert-1
-  - name: TODO_alert_2
-    severity: TODO
-    condition: TODO
+    sli: latency_p95_ms
+    # Ngưỡng 2000ms lấy từ latency_threshold_ms của config/challenge.json.
+    # for 5m: một request chậm lẻ không đánh thức người trực, nhưng RAG chậm kéo dài
+    # sẽ vượt cửa sổ này. Baseline p95 ~500ms nên còn nhiều biên an toàn.
+
+  - name: ErrorRateSpike
+    severity: critical
+    condition: count(request_failed) / count(request_received) * 100 > 2 for 2m
     type: symptom-based
-    owner: TODO
+    owner: role-incident-report-demo
     runbook: docs/alerts.md#alert-2
-  - name: TODO_alert_3
-    severity: TODO
-    condition: TODO
+    sli: error_rate_pct
+    # critical và cửa sổ ngắn: lỗi 5xx người dùng thấy ngay, không chờ được 5 phút.
+
+  - name: CostBudgetBurn
+    severity: warning
+    condition: sum(response_sent.cost_usd) trong 1 ngày > 2.5 for 30m
     type: symptom-based
-    owner: TODO
+    owner: role-dashboard-slo-alert
     runbook: docs/alerts.md#alert-3
+    sli: daily_cost_usd
+    # Cost là chỉ số tích lũy, phản ứng theo phút chỉ tạo nhiễu; 30m đủ nhanh để
+    # chặn một ngày cháy ngân sách do output token phình gấp nhiều lần.
