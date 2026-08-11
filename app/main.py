@@ -3,10 +3,11 @@ from __future__ import annotations
 import os
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from structlog.contextvars import bind_contextvars
 
 from .agent import LabAgent
+from .dashboard import render_dashboard_html, render_logs_html
 from .incidents import disable, enable, status
 from .logging_config import configure_logging, get_logger
 from .metrics import record_error, snapshot
@@ -40,6 +41,22 @@ async def health() -> dict:
 @app.get("/metrics")
 async def metrics() -> dict:
     return snapshot()
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+async def dashboard() -> str:
+    return render_dashboard_html()
+
+
+@app.get("/logs", response_class=HTMLResponse)
+async def logs(
+    limit: int = 200,
+    event: str | None = None,
+    correlation_id: str | None = None,
+    session_id: str | None = None,
+) -> str:
+    limit = max(1, min(limit, 1000))
+    return render_logs_html(limit=limit, event=event, correlation_id=correlation_id, session_id=session_id)
 
 
 @app.post("/chat", response_model=ChatResponse)

@@ -1,19 +1,19 @@
 alerts:
-  - name: TODO_alert_1
-    severity: TODO
-    condition: TODO
+  - name: high-latency-p95
+    severity: critical
+    condition: latency_p95_ms > 3000 for >= 5m
     type: symptom-based
-    owner: TODO
+    owner: Dashboard, SLO & Alert
     runbook: docs/alerts.md#alert-1
-  - name: TODO_alert_2
-    severity: TODO
-    condition: TODO
+  - name: elevated-error-rate
+    severity: critical
+    condition: error_rate_pct > 2 for >= 5m OR >=3 same error_type within 2m
     type: symptom-based
-    owner: TODO
+    owner: Logging & PII / Incident, Report & Demo
     runbook: docs/alerts.md#alert-2
-  - name: TODO_alert_3
-    severity: TODO
-    condition: TODO
+  - name: cost-token-budget-burn
+    severity: warning
+    condition: total_cost_usd > 2.5 OR (tokens_in + tokens_out) > 50000 within 60m window
     type: symptom-based
-    owner: TODO
+    owner: Dashboard, SLO & Alert
     runbook: docs/alerts.md#alert-3
