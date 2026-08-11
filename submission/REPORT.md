@@ -9,7 +9,7 @@
   - Trương Quang Minh - 2A202601212 - Metrics/Traces
   - Phạm Ngọc Quốc Khánh - 2A202601254 - Logging & Middleware
   - Phạm Anh Minh - 2A202601260 - Security & Compliance
-  - Phạm Hà Anh - 2A202601240 - Viết report, chụp ảnh các bằng chứng
+  - Phạm Hà Anh - 2A202601240 - Documentation & Evidence
 
 ## 2. Kết quả kỹ thuật
 
@@ -72,4 +72,4 @@ Với mỗi thành viên, ghi rõ nhiệm vụ và link commit/PR tương ứng.
 | Trương Quang Minh | Metrics/Traces | | Hiểu rõ cách dùng metrics và traces để xác định nguyên nhân sự cố. |
 | Phạm Ngọc Quốc Khánh | Logging & Middleware | | Nắm được vai trò của logging và middleware trong việc theo dõi request. |
 | Phạm Anh Minh | Security & Compliance | | Rèn luyện kỹ năng kiểm tra bảo mật và tuân thủ dữ liệu. |
-| Phạm Hà Anh | Viết report, chụp ảnh các bằng chứng, ... | | Làm quen với việc tổng hợp evidence và trình bày kết quả một cách rõ ràng. |
+| Phạm Hà Anh | Documentation & Evidence; Dashboard validation / evidence verification | | Làm quen với việc tổng hợp evidence và trình bày kết quả một cách rõ ràng. |
